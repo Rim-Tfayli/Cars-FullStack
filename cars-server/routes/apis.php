@@ -6,8 +6,6 @@ $apis = [
     '/car'         => ['controller' => 'CarController', 'method' => 'getCarByID'],
     '/car/insert' => ['controller' => 'CarController', 'method' => 'saveCar'],
     '/car/delete'  => ['controller' => 'CarController', 'method' => 'deleteCar'],
-    '/users'         => ['controller' => 'UserController', 'method' => 'getUsers'],
-    '/login'         => ['controller' => 'CarController', 'method' => 'login']
-
+    '/users'         => ['controller' => 'UserController', 'method' => 'getUsers']
 ];
 ?>
