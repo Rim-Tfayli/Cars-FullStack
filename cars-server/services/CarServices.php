@@ -21,6 +21,10 @@
         public static function deleteCar(mysqli $connection,int $id){
             Car::delete($connection, $id);
         }
+        public static function updateCar($connection, $carBody, $clmns, $id){
+            $updatedCar = Car::update($connection, $carBody, $clmns, $id);
+            echo ResponseService::response(200, $updatedCar?"The Car is updated successfully":"Something went Wrong");
+        }
 
         
     }

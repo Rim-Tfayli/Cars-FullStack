@@ -54,6 +54,20 @@ abstract class Model{
         return $query->execute();
     }
 
+    public static function update(mysqli $connection, array $array, array $clmns, int $id,  string $primary_key = "id"){
+        $in = str_repeat('?,', count($array)-1) . '?';
+        $strings = str_repeat('s', count($array)).'i';
+        $new = implode(' = ?, ', $clmns) . ' = ?';
+        $sql = sprintf("UPDATE %s SET %s WHERE %s = ?",
+                       static::$table,
+                       $new,
+                       $primary_key);      
+        $query  = $connection->prepare($sql); //prepare
+        $array[] =  $id;
+        $query->bind_param($strings, ...$array); //bind array at once
+        return $query->execute();
+    }
+
 }
 
 
