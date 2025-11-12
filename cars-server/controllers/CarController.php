@@ -5,7 +5,7 @@ require_once(__DIR__ . "/../services/ResponseService.php");
 require_once(__DIR__ . "/../services/CarServices.php");
 
 class CarController {
-
+    private CarServices $carServices;
     function getCarByID(){
         global $connection;
 
@@ -24,25 +24,7 @@ class CarController {
         $cars = CarServices::findAllCars($connection);
         echo ResponseService::response(200, $cars);
 
-    }
-    function createNewCar(){
-        global $connection;
-        echo "Test";
-        if(isset($_GET["name"]) && isset($_GET["year"]) && isset($_GET["color"])){
-        $carBody = array(
-            $_GET["name"],
-            $_GET["year"],
-            $_GET["color"]
-        );
-
-        $clmns= Array("name", "year", "color");
-        CarServices::createNewCar($connection, $carBody, $clmns);
-        }
-        else{
-            echo ResponseService::response(400, "Some info are missing");
-            return;
-        }
-    }
+    }  
     function deleteCar(){
         global $connection;
         if(isset($_GET["id"])){
@@ -54,22 +36,15 @@ class CarController {
         CarServices::deleteCar($connection, $id);
         echo ResponseService::response(200, "The Car is Deleted");
     }
-    function updateCar(){
+    function saveCar(){ 
         global $connection;
-        if(isset($_GET["name"]) && isset($_GET["year"]) && isset($_GET["color"]) && isset($_GET["id"])){
-        $carBody = array(
-            $_GET["name"],
-            $_GET["year"],
-            $_GET["color"]
-        );
-        $id = $_GET["id"];
-        $clmns= Array("name", "year", "color");
-        CarServices::updateCar($connection, $carBody, $clmns, $id);
+        $data = json_decode(file_get_contents("php://input"), true);
+        if($data){
+            $car = CarServices::save($connection, $data);
+            if($car)
+                echo ResponseService::response(200, "The Car is inserted");
         }
-        else{
-            echo ResponseService::response(400, "Some info are missing");
-            return;
-        }
+        else{echo ResponseService::response(500, "Data is missing");}
     }
 
  

@@ -2,10 +2,10 @@
 include("Model.php");
 
 class Car extends Model {
-    private int $id;
-    private string $name;
-    private string $year;
-    private string $color;
+    protected int $id;
+    protected string $name;
+    protected string $year;
+    protected string $color;
 
     protected static string $table = "cars";
 

@@ -13,19 +13,14 @@
                 $carsArray[] = $car->toArray(); 
             }
                 echo ResponseService::response(200, $carsArray);
-        }
-        public static function createNewCar(mysqli $connection, array $carBody, array $clmns){
-            $newCar = Car::createNew($connection, $carBody, $clmns);
-            echo ResponseService::response(200, $newCar?"The Car is created successfully":"Something went Wrong");
-        }
+        }     
         public static function deleteCar(mysqli $connection,int $id){
             Car::delete($connection, $id);
         }
-        public static function updateCar($connection, $carBody, $clmns, $id){
-            $updatedCar = Car::update($connection, $carBody, $clmns, $id);
-            echo ResponseService::response(200, $updatedCar?"The Car is updated successfully":"Something went Wrong");
-        }
-
-        
+        public static function save(mysqli $connection, array $data){
+            $car = new Car($data);
+            $car->save($connection);
+            return $car;
+        }           
     }
 ?>
