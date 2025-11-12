@@ -14,10 +14,10 @@
             }
                 echo ResponseService::response(200, $carsArray);
         }
-       /* public static function createNewCar(mysqli $connection, array $carBody){
-            $newCar = Car::createNew($connection, $carBody);
-            echo ResponseService::response(200, "New Car Created");
-        }*/
+        public static function createNewCar(mysqli $connection, array $carBody, array $clmns){
+            $newCar = Car::createNew($connection, $carBody, $clmns);
+            echo ResponseService::response(200, $newCar?"The Car is created successfully":"Something went Wrong");
+        }
         public static function deleteCar(mysqli $connection,int $id){
             Car::delete($connection, $id);
         }

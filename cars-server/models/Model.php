@@ -32,16 +32,18 @@ abstract class Model{
         return $rows;
     }
 
-   /* public static function createNew(mysqli $connection, array $array){
+    public static function createNew(mysqli $connection, array $array, array $clmns){
         $in = str_repeat('?,', count($array)-1) . '?';
-        $sql = sprintf("INSERT INTO %s VALUES",
-                       static::$table);
-        
-        $stmt  = $connection->prepare($sql); //prepare
-        $types = str_repeat('s', count($array)); //types
-        $stmt->bind_param($types, ...$array); //bind array at once
-        $stmt->execute();
-    }*/
+        $strings = str_repeat('s', count($array));
+        $columns = implode(',', $clmns);
+        $sql = sprintf("INSERT INTO %s (%s) VALUES (%s)",
+                       static::$table,
+                       $columns,
+                       $in);      
+        $query  = $connection->prepare($sql); //prepare
+        $query->bind_param($strings, ...$array); //bind array at once
+        return $query->execute();
+    }
 
     public static function delete(mysqli $connection, int $id, string $primary_key = "id"){
         $sql = sprintf("DELETE from %s WHERE %s = ?",
@@ -49,8 +51,7 @@ abstract class Model{
                        $primary_key);
         $query = $connection->prepare($sql);
         $query->bind_param("i", $id);
-        $query->execute(); 
-        return TRUE;
+        return $query->execute();
     }
 
 }
